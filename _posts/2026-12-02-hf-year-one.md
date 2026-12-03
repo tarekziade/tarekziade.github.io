@@ -249,11 +249,6 @@ review: <https://github.com/huggingface/transformers/pull/51485>
 
 Repo: <https://github.com/huggingface/transformers-perf>
 
-Looking back, most of my work at an AI company has been building fairly
-classic engineering tools. A linter, a CI dashboard, some benchmarks, a search
-index over GitHub history. And these turned out to be exactly the kinds of
-tools I needed to make agents useful.
-
 ## What's next
 
 I think 2027 will be a big year for local AI. I am curious to see how much of
