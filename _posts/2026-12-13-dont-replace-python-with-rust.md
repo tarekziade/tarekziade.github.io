@@ -36,7 +36,7 @@ generates, checks, caches and throws away when the Python changes. Write Python,
 This post is about what I built, what worked, and what clearly didn't. Short version: on
 small pure-Python programs it works, sometimes because the agent found a better algorithm
 rather than because of Rust. The unmodified ROUGE evaluation of a news summarization test set
-ran 2.48× faster with the same scores (to the four decimals the script prints). And my main target, making Hugging Face text
+ran 2.48× faster with the same scores (to the four decimals the script prints). And my main target, making Transformers text
 generation faster, didn't move at all. The code, the tests and a much longer
 [research log]({{ rit_repo }}/blob/main/RESEARCH.md) with all the raw numbers are in the repo.
 
