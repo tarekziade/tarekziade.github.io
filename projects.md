@@ -41,6 +41,10 @@ Since January 2026, I have been building tools that make Transformers developers
 ## Mozilla
 
 
+- **[RustNN](https://github.com/rustnn/rustnn)**  
+  - Created RustNN, a Rust implementation of the W3C WebNN specification aimed at bringing WebNN to Firefox, with ONNX and CoreML backends validated against the WPT conformance tests.  
+  - Exposed it to Python through `pywebnn`. See the [launch post]({% post_url 2025-12-17-building-rustnn-webnn-implementation-rust %}).  
+
 - **Firefox AI Runtime**  
   - Designed and built the [Firefox AI runtime](https://firefox-source-docs.mozilla.org/toolkit/components/ml/index.html) from scratch in Gecko.  
   - Developed a **model hub system** for efficient model distribution and execution.  
