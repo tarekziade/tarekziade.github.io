@@ -272,3 +272,9 @@ article small {
   font-size: 0.9rem;
 }
 
+
+/* Images in posts never overflow the content column */
+article img {
+  max-width: 100%;
+  height: auto;
+}
