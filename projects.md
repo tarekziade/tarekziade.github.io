@@ -8,6 +8,36 @@ permalink: /projects/
 
 A high-level overview of my last few years as a software developer.
 
+## Hugging Face
+
+Since January 2026, I have been building tools that make Transformers developers' lives easier, designed for agents first. I also write about this work on [my Hugging Face blog](https://huggingface.co/tarekziade/activity/articles), and the [HF: Year One]({% post_url 2026-12-02-hf-year-one %}) post gives a full recap.
+
+- **[mlinter](https://github.com/huggingface/transformers-mlinter)**  
+  - A fast, AST-based linter that turns Transformers maintainers' expertise into deterministic rules for model code (68 rules and counting, written by maintainers).  
+
+- **[Runnable Markdown](https://huggingface.co/blog/huggingface/runnable-examples)**  
+  - Docs that test themselves: Markdown examples in hf-doc-builder that run as tests in CI, so snippets never drift from the code.  
+
+- **[Transformers CI dashboard](https://transformers-ci.huggingface.cool)**  
+  - An OpenTelemetry-based observability platform for Transformers CI that grew into a full app for maintainers: failure reports, benchmarks, project health and agent actions.  
+
+- **[Serge](https://github.com/huggingface/serge)**  
+  - An AI code reviewer summoned from a pull request. It checks out the project in a CI runner and bases its comments on real linter and test output.  
+  - Also powers an agent pipeline that fixes nightly CI failures: 29 fixes landed over ~80 days with an open-weight model.  
+
+- **[relore](https://github.com/huggingface/relore)**  
+  - Repository memory for agents: indexes issues, PRs and review discussions next to the code, so agents (and CI jobs) know what was already decided or fixed.  
+
+- **[Model Integration Contracts](https://github.com/huggingface/transformers-mic)**  
+  - Shrinks models into tiny fixtures with the same layer kinds, so integrations can be tested on CPU in seconds. Also runs against Sentence Transformers and vLLM.  
+
+- **[transformers-perf](https://github.com/huggingface/transformers-perf)**  
+  - Daily benchmarks on main and on PRs, with noise control, memory and profiling reports surfaced on the CI dashboard.  
+
+- **Performance side quests**  
+  - [MoE expert streaming](https://huggingface.co/blog/moe-expert-streaming): running a ~180B MoE model on a 32GB MacBook, from 0.16 tok/s to 13.9 tok/s.  
+  - [KernelAtlas](https://github.com/tarekziade/kernelatlas): a deterministic search for the best combination of Hub kernels.  
+
 ## Mozilla
 
 
