@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Don't replace Python with Rust"
+title: "Rust in Time! Don't replace Python with Rust."
 date: 2026-12-13
 author: "Tarek Ziade"
 tags: [Python, Rust, AI Agents, Transformers]
 ---
 {% assign rit_repo = "https://github.com/tarekziade/rit" %}
-<img src="{{ '/assets/img/rust-in-time.svg' | relative_url }}" alt="Rust in Time: write Python, run Rust. Python source goes through profiling, agent synthesis and validation into a cached Rust implementation, with guarded dispatch and a Python fallback." loading="lazy">
+<img src="{{ '/assets/img/rust-in-time.svg' | relative_url }}" width="1200" height="630" style="max-width:100%;height:auto" alt="Rust in Time: write Python, run Rust. Python source goes through profiling, agent synthesis and validation into a cached Rust implementation, with guarded dispatch and a Python fallback." loading="lazy">
 
 It's interesting how, over the last decade, people have repeatedly predicted the
 disappearance of Python in ML. At some point, we had the Julia trend. Now we have the Rust
