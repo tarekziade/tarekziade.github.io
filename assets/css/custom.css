@@ -126,13 +126,13 @@ h1, h2, h3, h4, h5 {
   }
 }
 
-/* One turn in the first 2 seconds of each 30-second cycle. */
+/* Accelerate through six turns in the first 2 seconds of each 30-second cycle. */
 @keyframes letter-spin {
   0% {
     transform: rotate(0turn);
   }
   6.66667%, 100% {
-    transform: rotate(1turn);
+    transform: rotate(6turn);
   }
 }
 
@@ -144,7 +144,7 @@ h1, h2, h3, h4, h5 {
   .spinning-letter {
     display: inline-block;
     line-height: 1;
-    animation: letter-spin 30s ease-in-out 15s infinite;
+    animation: letter-spin 30s ease-in 15s infinite;
   }
 }
 
