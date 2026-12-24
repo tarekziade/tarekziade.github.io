@@ -113,18 +113,23 @@ h1, h2, h3, h4, h5 {
   line-height: 1.25;
 }
 
-/* Pulsing animation for headings */
-@keyframes pulse {
-  0%, 100% {
-    color: #222;
+/* Vibrate for the first 360ms of each minute after the initial delay. */
+@keyframes heading-vibrate {
+  0%, 0.6%, 100% {
+    transform: none;
   }
-  50% {
-    color: #888;
+  0.1%, 0.3%, 0.5% {
+    transform: translateX(-1px);
+  }
+  0.2%, 0.4% {
+    transform: translateX(1px);
   }
 }
 
-h1, h2, h3 {
-  animation: pulse 3s ease-in-out infinite;
+@media (prefers-reduced-motion: no-preference) {
+  h1, h2, h3 {
+    animation: heading-vibrate 60s linear 60s infinite;
+  }
 }
 
 p {
