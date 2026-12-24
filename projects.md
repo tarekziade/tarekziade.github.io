@@ -8,7 +8,8 @@ permalink: /projects/
 
 A high-level overview of my last few years as a software developer.
 
-## Hugging Face
+## <img class="company-logo" src="{{ '/assets/img/hugging-face.svg' | relative_url }}" alt=""> Hugging Face
+{: #hugging-face}
 
 Since January 2026, I have been building tools that make Transformers developers' lives easier, designed for agents first. I also write about this work on [my Hugging Face blog](https://huggingface.co/tarekziade/activity/articles), and the [HF: Year One]({% post_url 2026-12-02-hf-year-one %}) post gives a full recap.
 
@@ -38,12 +39,12 @@ Since January 2026, I have been building tools that make Transformers developers
   - [MoE expert streaming](https://huggingface.co/blog/moe-expert-streaming): running a ~180B MoE model on a 32GB MacBook, from 0.16 tok/s to 13.9 tok/s.  
   - [KernelAtlas](https://github.com/tarekziade/kernelatlas): a deterministic search for the best combination of Hub kernels.  
 
-## Mozilla
-
+## <img class="company-logo" src="{{ '/assets/img/mozilla.png' | relative_url }}" alt=""> Mozilla
+{: #mozilla}
 
 - **[RustNN](https://github.com/rustnn/rustnn)**  
   - Created RustNN, a Rust implementation of the W3C WebNN specification aimed at bringing WebNN to Firefox, with ONNX and CoreML backends validated against the WPT conformance tests.  
-  - Exposed it to Python through `pywebnn`. See the [launch post]({% post_url 2025-12-17-building-rustnn-webnn-implementation-rust %}).  
+  - Exposed it to Python through `pywebnn` and wrote about it in the [launch post]({% post_url 2025-12-17-building-rustnn-webnn-implementation-rust %}).
 
 - **Firefox AI Runtime**  
   - Designed and built the [Firefox AI runtime](https://firefox-source-docs.mozilla.org/toolkit/components/ml/index.html) from scratch in Gecko.  
@@ -58,24 +59,19 @@ Since January 2026, I have been building tools that make Transformers developers
 
 - **Standards & APIs**  
   - Initiated the [WebExtension AI API](https://firefox-source-docs.mozilla.org/toolkit/components/ml/extensions.html) to expose AI-powered capabilities to extensions.  
-  - Represent Mozilla in the **W3C Machine Learning Working Group**, collaborating with other browser vendors to shape web AI standards.  
+  - Represented Mozilla in the **W3C Machine Learning Working Group** and worked with other browser vendors to shape web AI standards.
 
 - **Cloud Inference**
   - Designed and led the deployment of a **litellm-based service** for running inference in the cloud, complementing on-device inference and enabling scalable experimentation.
 
-
-Also, check out the Mozilla blog and Mozilla Hacks posts by me for some of the work I do there. I try to write in them on a regular basis:
-<ul>
-  <li><a href="https://blog.mozilla.org/en/author/tziademozilla-com/">Mozilla Blog</a></li>
-  <li><a href="https://hacks.mozilla.org/author/tziademozilla-com">Mozilla Hacks</a></li>
-</ul>
-
+I wrote about my work at Mozilla on the [Mozilla Blog](https://blog.mozilla.org/en/author/tziademozilla-com/) and [Mozilla Hacks](https://hacks.mozilla.org/author/tziademozilla-com).
 
 ## Nuclia
 
 - Contributed to [NucliaDB](https://nuclia.com/vector-database/), a **vector search database** optimized for AI-driven search and retrieval.  
 
-## Elastic
+## <img class="company-logo" src="{{ '/assets/img/elastic.svg' | relative_url }}" alt=""> Elastic
+{: #elastic}
 
 - **Principal Engineer → Tech Lead**  
   - Began as **Principal Engineer** for Automation & Tooling, then transitioned to **Tech Lead** for **Ingestion features** in Enterprise Search.  
@@ -83,13 +79,13 @@ Also, check out the Mozilla blog and Mozilla Hacks posts by me for some of the w
 - **Connectors Project**  
   - Founded and built the [**Elastic Connectors project**](https://github.com/elastic/connectors) from scratch.  
   - Led a team to extend and maintain connectors, enabling integration of diverse data sources at scale.  
-  - The project remains in active use and continues to be a core part of Enterprise Search.  
+  - The project became a core part of Enterprise Search.
 
 ---
 
 # Side Projects
 
-Outside of my professional roles, I explore building developer-focused tools that solve real-world problems.
+Outside of my day jobs, I built open source tools to make everyday development tasks easier.
 
 ## Python-dev
 
@@ -105,33 +101,28 @@ constraints.
 
 ## Flake8
 
-I am the **original author of Flake8**, a linting tool that combines
-**PyFlakes** and **pep8** hence the name *Flake8*.  I created it to streamline
-Python code quality checks into a single, easy-to-use tool.  
+I created **Flake8** to combine **PyFlakes** and **pep8** into a single
+command for checking Python code. That's where the name *Flake8* came from.
 
-I handed over maintenance of Flake8 many years ago, and the community has
-continued to evolve it. These days, I often recommend
+I handed over maintenance of Flake8 many years ago, and the community
+continued to develop it. These days, I often recommend
 [**Ruff**](https://github.com/astral-sh/ruff), which offers similar
 functionality with a much faster Rust-based implementation.  
 
 ## Molotov
 
-One of my main focuses throughout my career has been building tools that help
-developers work more effectively, while ensuring they remain open source.  
-
-When we began developing web services at Mozilla, such as Firefox Sync, the scale we
-had to support was massive, so we needed a reliable way to run load tests.  
+When we began developing web services like Firefox Sync at Mozilla, we
+needed a reliable way to run load tests at scale.
 
 Plenty of tools already existed, but none were simple enough to let us build and
-execute tests quickly. At first, we tried a “smart” approach: a central HTTP
-service coordinating agents that ran the tests. But it quickly became clear this
-didn’t scale well—you ended up fighting to scale the testing framework itself.  
+execute tests quickly. At first, we used a central HTTP service to coordinate
+agents that ran the tests. Soon we were spending too much time scaling the
+testing framework itself.
 We eventually shifted to using cloud vendor orchestration services and existing
 dashboard systems for centralized result collection.  
 
-That experience shaped **Molotov**, a lightweight Python CLI designed with a KISS
-philosophy. It became just one thing: a single command to run load tests from a
-single host, nothing more.  
+That experience shaped **Molotov**. I kept the Python CLI simple so developers
+could run a load test from a single host with one command.
 
 I still use it from time to time today whenever I need to run performance tests
 on my personal and professional projects, and try to keep Molotov up-to-date.

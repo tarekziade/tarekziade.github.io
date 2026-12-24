@@ -119,16 +119,32 @@ h1, h2, h3, h4, h5 {
     transform: none;
   }
   0.1%, 0.3%, 0.5% {
-    transform: translateX(-1px);
+    transform: translateX(-3px);
   }
   0.2%, 0.4% {
-    transform: translateX(1px);
+    transform: translateX(3px);
+  }
+}
+
+/* One turn in the first 2 seconds of each 30-second cycle. */
+@keyframes letter-spin {
+  0% {
+    transform: rotate(0turn);
+  }
+  6.66667%, 100% {
+    transform: rotate(1turn);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   h1, h2, h3 {
     animation: heading-vibrate 60s linear 60s infinite;
+  }
+
+  .spinning-letter {
+    display: inline-block;
+    line-height: 1;
+    animation: letter-spin 30s ease-in-out 15s infinite;
   }
 }
 
@@ -196,6 +212,13 @@ article small {
   color: #0366d6;
   font-weight: 600;
 }
+/* Projects page */
+.company-logo {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+}
+
 /* About page */
 .about-wrap {
   display: grid;
