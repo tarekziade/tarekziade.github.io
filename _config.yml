@@ -26,3 +26,5 @@ defaults:
   - scope: {path: "", type: "posts"}
     values:
       layout: "post"
+
+exclude: [.blog]                     # working files of the blog command
