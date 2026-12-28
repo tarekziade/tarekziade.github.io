@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 306" width="1000" height="306" role="img" aria-labelledby="title desc">
+  <title id="title">Local fill-in-the-middle completion</title>
+  <desc id="desc">A Neovim client sends a prompt containing the prefix and suffix of a Python function to llama-server. The server generates the missing line and returns it as an inline suggestion. The eight-second loop is schematic, not real-time.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+      .moving { pointer-events: none; }
+      .still { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .moving { display: none; }
+        .still { display: inline; }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8" fill="none" stroke="#788395" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <clipPath id="outputClip">
+      <rect x="601" y="205" width="0" height="28">
+        <animate attributeName="width" values="0;0;72;153;234;315;315;0" keyTimes="0;.31;.38;.44;.50;.56;.97;1" dur="8s" calcMode="discrete" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="999" height="305" rx="13" fill="#f8fafc" stroke="#e1e5eb"/>
+
+  <!-- Neovim buffer -->
+  <g>
+    <rect x="20" y="18" width="420" height="270" rx="9" fill="#151c28" stroke="#283344"/>
+    <path d="M29 18 H431 Q440 18 440 27 V53 H20 V27 Q20 18 29 18Z" fill="#222c3a"/>
+    <circle cx="38" cy="35" r="4" fill="#6e7785"/>
+    <circle cx="51" cy="35" r="4" fill="#6e7785"/>
+    <circle cx="64" cy="35" r="4" fill="#6e7785"/>
+    <text x="80" y="40" font-size="14" fill="#e2e8f0">user.py</text>
+    <text x="423" y="40" font-size="14" fill="#bac6d6" text-anchor="end">nvim</text>
+
+    <!-- Fixed region labels and code -->
+    <rect x="91" y="64" width="335" height="96" rx="4" fill="#22354a"/>
+    <rect x="91" y="205" width="335" height="32" rx="4" fill="#243b35"/>
+    <rect class="moving" x="91" y="64" width="335" height="96" rx="4" fill="#70b6f0" opacity="0">
+      <animate attributeName="opacity" values="0;.20;.20;0;0" keyTimes="0;.08;.18;.28;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <rect class="moving" x="91" y="205" width="335" height="32" rx="4" fill="#77c9a1" opacity="0">
+      <animate attributeName="opacity" values="0;.20;.20;0;0" keyTimes="0;.08;.18;.28;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <path d="M85 65 V159" stroke="#86b9ea" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M85 206 V236" stroke="#91d5b1" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="30" y="116" font-size="12" fill="#a4cafa">prefix</text>
+    <text x="30" y="225" font-size="12" fill="#a4e0bf">suffix</text>
+    <g font-size="15.5" fill="#e5eaf2" xml:space="preserve">
+      <text x="100" y="86"><tspan fill="#a4cafa">def</tspan> <tspan fill="#a4e0bf">format_user</tspan>(user):</text>
+      <text x="137.3" y="116">name = user[<tspan fill="#e6c987">"name"</tspan>]</text>
+      <text x="137.3" y="146">email = user[<tspan fill="#e6c987">"email"</tspan>]</text>
+      <text x="137.3" y="226"><tspan fill="#a4cafa">return</tspan> <tspan fill="#e6c987">f"{display} &lt;{email}&gt;"</tspan></text>
+    </g>
+    <!-- Completion stays in the missing middle, not at end of file -->
+    <rect x="91" y="169" width="335" height="27" rx="4" fill="#1c2633"/>
+    <g class="moving">
+      <rect x="137.3" y="174" width="9" height="18" rx="1" fill="#e9eef6">
+        <animate attributeName="opacity" values="1;0;1;0;1;0;1;0;0;1;1" keyTimes="0;.06;.12;.18;.24;.30;.36;.68;.94;.97;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+      </rect>
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.72;.76;.93;.97;1" dur="8s" repeatCount="indefinite"/>
+        <rect x="91" y="169" width="335" height="27" rx="4" fill="#594b24" opacity=".55"/>
+        <text x="30" y="187" font-size="12" fill="#f8d86c">middle</text>
+        <text x="137.3" y="187" font-size="15.5" fill="#f6d66b">display = name.strip().title()</text>
+      </g>
+    </g>
+    <g class="still">
+      <text x="30" y="187" font-size="12" fill="#f8d86c">middle</text>
+      <text x="137.3" y="187" font-size="15.5" fill="#f6d66b">display = name.strip().title()</text>
+    </g>
+    <path d="M20 253 H440" stroke="#354152"/>
+    <text x="34" y="274" font-size="12" fill="#a5b4c6">-- INSERT --</text>
+    <text x="425" y="274" font-size="12" text-anchor="end" fill="#a5b4c6">inline suggestion</text>
+  </g>
+
+  <!-- Local HTTP API: static direction guides, animated packets -->
+  <g font-size="13" text-anchor="middle" fill="#475569">
+    <text x="510" y="91">FIM prompt</text>
+    <text x="510" y="207">completion</text>
+    <text x="510" y="157" font-size="12" fill="#64748b">localhost</text>
+    <text x="510" y="173" font-size="11" fill="#64748b">HTTP / stream</text>
+  </g>
+  <path d="M450 108 H570" stroke="#a4adba" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M570 225 H450" stroke="#a4adba" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <g class="moving" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.14;.16;.28;.30;1" dur="8s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;102 0;102 0" keyTimes="0;.16;.29;1" dur="8s" repeatCount="indefinite"/>
+    <rect x="452" y="103" width="9" height="10" rx="2" fill="#86b9ea"/>
+    <rect x="463" y="103" width="9" height="10" rx="2" fill="#91d5b1"/>
+  </g>
+  <g class="moving" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.56;.59;.72;.75;1" dur="8s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-103 0;-103 0" keyTimes="0;.58;.74;1" dur="8s" repeatCount="indefinite"/>
+    <rect x="548" y="220" width="19" height="10" rx="3" fill="#f6c94e" stroke="#bb8a16" stroke-width=".7"/>
+  </g>
+
+  <!-- Server -->
+  <g>
+    <rect x="580" y="18" width="400" height="270" rx="9" fill="#ffffff" stroke="#cfd7e2"/>
+    <path d="M589 18 H971 Q980 18 980 27 V53 H580 V27 Q580 18 589 18Z" fill="#e9edf3"/>
+    <text x="596" y="40" font-size="15" font-weight="600" fill="#263447">llama-server</text>
+    <circle cx="957" cy="35" r="4" fill="#579d75"/>
+    <text x="596" y="74" font-size="12" fill="#64748b">POST /v1/completions</text>
+    <rect x="594" y="83" width="372" height="94" rx="5" fill="#f7f9fc" stroke="#d7dee8"/>
+    <g class="moving" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.27;.31;.52;.58;1" dur="8s" repeatCount="indefinite"/>
+      <rect x="594" y="83" width="372" height="94" rx="5" fill="none" stroke="#82a7ce" stroke-width="1.6"/>
+    </g>
+    <g font-size="15" fill="#334155" xml:space="preserve">
+      <text x="607" y="105"><tspan fill="#3169a4" font-weight="600">&lt;fim_prefix&gt;</tspan> def format_user…</text>
+      <text x="607" y="132"><tspan fill="#287b58" font-weight="600">&lt;fim_suffix&gt;</tspan> return f"…"</text>
+      <text x="607" y="159" fill="#886616" font-weight="600">&lt;fim_middle&gt;</text>
+    </g>
+    <text x="596" y="197" font-size="12" fill="#64748b">Generated middle</text>
+    <rect x="594" y="205" width="372" height="34" rx="5" fill="#fff9e6" stroke="#e8d8a0"/>
+    <g class="moving">
+      <text x="606" y="226" font-size="15.5" fill="#6b4c06" clip-path="url(#outputClip)">display = name.strip().title()</text>
+      <g fill="#d5a620" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.30;.32;.54;.56;1" dur="8s" repeatCount="indefinite"/>
+        <circle cx="611" cy="257" r="3"/><circle cx="622" cy="257" r="3" opacity=".65"/><circle cx="633" cy="257" r="3" opacity=".35"/>
+        <text x="643" y="261" font-size="12" fill="#886616">generating</text>
+      </g>
+    </g>
+    <text class="still" x="606" y="226" font-size="15.5" fill="#6b4c06">display = name.strip().title()</text>
+    <text x="953" y="271" font-size="12" text-anchor="end" fill="#64748b">Mellum-4b-sft-all</text>
+  </g>
+</svg>
