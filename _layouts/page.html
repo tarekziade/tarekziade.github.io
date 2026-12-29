@@ -1,4 +1,6 @@
 ---
 layout: default
 ---
+{% if page.wide %}{{ content }}{% else %}<div class="reading">
 {{ content }}
+</div>{% endif %}

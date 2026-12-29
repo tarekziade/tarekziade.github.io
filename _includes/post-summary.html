@@ -1,0 +1,16 @@
+{%- comment -%} The description of a post, or its first paragraph with text (images are skipped, and so is a last sentence that introduces a quote or a list). {%- endcomment -%}
+{%- assign summary = include.post.description | default: '' -%}
+{%- if summary == '' -%}
+  {%- assign blocks = include.post.content | split: '</p>' -%}
+  {%- for block in blocks -%}
+    {%- assign summary = block | split: '<p>' | last | strip_html | strip | normalize_whitespace -%}
+    {%- if summary != '' -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign end = summary | slice: -1, 1 -%}
+  {%- if end == ':' -%}
+    {%- assign tail = summary | split: '. ' | last -%}
+    {%- assign cut = summary | remove: tail | strip -%}
+    {%- if cut != '' -%}{%- assign summary = cut -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{{- summary | truncatewords: 45 -}}

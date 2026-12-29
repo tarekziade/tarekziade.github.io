@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the front page thumbnails: assets/thumbs/<post file name>.webp and _data/thumbs.json.
+"""Makes the front page thumbnails: assets/thumbs/<post file name>.webp, a small -s.webp for the list, and _data/thumbs.json.
 
 A post with an image gets a crop of its first image. A post without one gets a drawing: an LLM writes a small SVG
 from the title and the opening. GitHub Pages can't run this, so it runs here before a commit (.githooks/pre-commit,
@@ -90,7 +90,7 @@ def shoot(content, out):
         page.write_text(f"<!doctype html><meta charset=utf-8><style>html,body{{margin:0;background:#f3f5f4;overflow:hidden}}img,svg{{display:block;width:{W}px;height:{H}px;object-fit:cover;object-position:top}}</style>{content}")
         # Chrome may not exit by itself after the screenshot
         p = subprocess.Popen([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", f"--user-data-dir={d}/profile",
-                              "--no-first-run", f"--window-size={W},{H}", f"--screenshot={png}", page.as_uri()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                              "--no-first-run", f"--window-size={W},{H}", "--force-device-scale-factor=2", f"--screenshot={png}", page.as_uri()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             for _ in range(100):
                 if p.poll() is not None or (png.exists() and png.stat().st_size):
@@ -102,6 +102,14 @@ def shoot(content, out):
         if not png.exists():
             raise RuntimeError("Chrome made no screenshot")
         subprocess.run(["cwebp", "-quiet", "-q", "82", str(png), "-o", str(out)], check=True)
+
+
+def small(out):
+    """The version for the list, from the big one."""
+    with tempfile.TemporaryDirectory() as d:
+        png = Path(d, "p.png")
+        subprocess.run(["dwebp", "-quiet", str(out), "-o", str(png)], check=True)
+        subprocess.run(["cwebp", "-quiet", "-q", "80", "-resize", "320", "180", str(png), "-o", str(out.with_name(f"{out.stem}-s.webp"))], check=True)
 
 
 def main():
@@ -124,11 +132,14 @@ def main():
             print(f"{stem}: can't read {src}, drawing instead", file=sys.stderr); src = file = None
         key = {"from": src, "sha": hashlib.sha256(file.read_bytes()).hexdigest()[:12]} if src else {"from": "drawing"}
         if out.exists() and old.get(stem) == key and not (redo and redo in stem):
+            if not check and not out.with_name(f"{stem}-s.webp").exists():
+                small(out)
             new[stem] = key; continue
         if check:
             print(f"missing: {stem} ({key['from']})"); failed += 1; continue
         try:
             shoot(f'<img src="{html.escape(file.as_uri())}">' if src else draw(title, body), out)
+            small(out)
             new[stem] = key; print(f"{stem}: {key['from']}", flush=True); save({**old, **new})
         except Exception as e:  # the front page shows the post without a thumbnail
             print(f"{stem}: no thumbnail, {e}", file=sys.stderr); failed += 1
@@ -136,7 +147,7 @@ def main():
                 new[stem] = old[stem]
     if not check:
         for f in OUT.glob("*.webp"):  # posts that were renamed or removed
-            if f.stem not in new:
+            if re.sub(r"-s$", "", f.stem) not in new:
                 f.unlink()
         if new != old:
             save(new)

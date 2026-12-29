@@ -1,32 +1,43 @@
 ---
 layout: page
 title: Home
+wide: true
 ---
 
-<h1 style="bigger">Hi, I’m {% include site-name.html %}.</h1>
+<div class="home-intro">
+  <p class="home-lead">This is my personal site where I share notes, experiments, and posts.</p>
+  <p class="home-aside">I also blog on <a href="https://huggingface.co/tarekziade/activity/articles"><img src="{{ '/assets/img/hugging-face.svg' | relative_url }}" width="20" height="20" alt="">Hugging Face</a> about Transformers-specific topics.</p>
+</div>
 
-<p>This is my personal site where I share notes, experiments, and posts.</p>
+{% for post in site.posts limit: 1 %}
+{% assign stem = post.path | split: '/' | last | remove: '.md' %}
+<div class="featured card">
+  {% if site.data.thumbs[stem] %}<img class="thumb" src="{{ '/assets/thumbs/' | append: stem | append: '.webp' | relative_url }}" width="1280" height="720" alt="" fetchpriority="high">{% endif %}
+  <div>
+    <h2 class="card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p class="featured-summary">{% include post-summary.html post=post %}</p>
+    <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+  </div>
+</div>
+{% endfor %}
 
-<p>I also blog on <a href="https://huggingface.co/tarekziade/activity/articles">Hugging Face</a> about Transformers-specific topics.</p>
-
-<ul class="recent-posts">
-  {% assign recent = site.posts | slice: 0, 8 %}
-  {% for post in recent %}
+<div class="home-columns">
+  <ul class="recent-posts">
+    {% for post in site.posts offset: 1 limit: 7 %}
     {% assign stem = post.path | split: '/' | last | remove: '.md' %}
-    <li>
-      <a class="post-card" href="{{ post.url | relative_url }}">
-        {% if site.data.thumbs[stem] %}<img class="post-thumb" src="{{ '/assets/thumbs/' | append: stem | append: '.webp' | relative_url }}" width="640" height="360" alt=""{% if forloop.index > 4 %} loading="lazy"{% endif %}>{% else %}<span class="post-thumb"></span>{% endif %}
-        <span class="post-card-text">
-          <span class="post-card-title">{{ post.title }}</span>
-          <span class="post-date">{{ post.date | date: "%B %d, %Y" }}</span>
-        </span>
-      </a>
+    <li class="card" style="--age: {{ forloop.index0 }}">
+      {% if site.data.thumbs[stem] %}<img class="thumb" src="{{ '/assets/thumbs/' | append: stem | append: '-s.webp' | relative_url }}" width="320" height="180" alt="" loading="lazy">{% else %}<span class="thumb"></span>{% endif %}
+      <div>
+        <h2 class="card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      </div>
     </li>
-  {% endfor %}
-</ul>
+    {% endfor %}
+  </ul>
 
-<p class="home-nav">
-  <a href="{{ '/tags/' | relative_url }}">Posts per tags</a>
-</p>
-
-
+  <nav class="home-topics" aria-labelledby="topics">
+    <h2 id="topics">Topics</h2>
+    {% include topics.html %}
+    <p><a href="{{ '/archive/' | relative_url }}">All {{ site.posts.size }} posts by year</a></p>
+  </nav>
+</div>

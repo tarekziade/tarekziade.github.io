@@ -1,1 +1,3 @@
-{{- site.title | escape | replace: 'é', '<span class="spinning-letter">é</span>' -}}
+{%- assign last = site.title | split: ' ' | last | escape -%}
+{%- assign last_html = last | replace: 'é', '<span class="spinning-letter">é</span>' | prepend: '<span class="last-name">' | append: '</span>' -%}
+{{- site.title | escape | replace: last, last_html -}}

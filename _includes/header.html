@@ -1,16 +1,18 @@
+{%- assign tag = 'p' -%}{%- if page.title == 'Home' -%}{%- assign tag = 'h1' -%}{%- endif -%}
 <header class="site-header">
-  <div class="container">
-    <h1 class="site-title">
-      <a href="{{ '/' | relative_url }}"><img class="site-logo" src="{{ '/assets/img/avatar.svg' | relative_url }}" width="48" height="48" alt="">{% include site-name.html %}</a>
-    </h1>
+  <div class="container site-bar">
+    <{{ tag }} class="site-title">
+      <a href="{{ '/' | relative_url }}"><img class="site-logo" src="{{ '/assets/img/avatar.svg' | relative_url }}" width="42" height="42" alt=""><span>{% include site-name.html %}</span></a>
+    </{{ tag }}>
 
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <ul>
         {% for item in site.data.navigation %}
-          <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+          {% assign current = '' %}
+          {% if page.url == item.url %}{% assign current = 'page' %}{% elsif item.url == '/' and page.layout == 'post' or item.url == '/' and page.section == 'blog' %}{% assign current = 'true' %}{% endif %}
+          <li><a href="{{ item.url | relative_url }}"{% if current != '' %} aria-current="{{ current }}"{% endif %}>{{ item.title }}</a></li>
         {% endfor %}
       </ul>
     </nav>
   </div>
 </header>
-

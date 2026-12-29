@@ -1,0 +1,15 @@
+{%- comment -%} Tags used by several posts, most used first. "AI" and "ai" count as one, like on the tags page. {%- endcomment -%}
+{%- assign tags = site.tags | sort -%}{%- assign seen = '|' -%}{%- assign rows = '' -%}
+{%- for tag in tags -%}
+  {%- assign slug = tag[0] | slugify -%}{%- assign mark = '|' | append: slug | append: '|' -%}
+  {%- if seen contains mark -%}{%- continue -%}{%- endif -%}
+  {%- assign seen = seen | append: slug | append: '|' -%}
+  {%- assign count = 0 -%}
+  {%- for other in tags -%}{%- assign s = other[0] | slugify -%}{%- if s == slug -%}{%- assign count = count | plus: other[1].size -%}{%- endif -%}{%- endfor -%}
+  {%- if count >= 3 -%}{%- assign key = 1000 | minus: count -%}{%- assign rows = rows | append: key | append: '|' | append: slug | append: '|' | append: tag[0] | append: '|' | append: count | append: '^' -%}{%- endif -%}
+{%- endfor -%}
+{%- assign rows = rows | split: '^' | sort -%}
+<ul class="topics">
+  {% for row in rows %}{% assign t = row | split: '|' %}<li><a href="{{ '/tags/' | relative_url }}#{{ t[1] }}">{{ t[2] }}</a> <span>{{ t[3] }}</span></li>
+  {% endfor %}
+</ul>

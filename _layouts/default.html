@@ -4,6 +4,7 @@
     {% include head.html %}
     {% seo %}
     <link rel="stylesheet" href="{{ '/assets/css/rouge.css' | relative_url }}">
+    {% if content contains 'language-mermaid' %}
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
     <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -43,6 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
     </script>
+    {% endif %}
     <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FW0L654STT"></script>
 <script>
@@ -55,8 +57,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     {% include header.html %}
-    <main class="container">
+    <main class="container" id="content">
       {{ content }}
     </main>
     {% include footer.html %}

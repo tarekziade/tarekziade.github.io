@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<article>
+<article class="reading">
   {% assign stem = page.path | split: '/' | last | remove: '.md' %}
   {% assign promo = site.data.linkedin[stem] %}
   <div class="post-head">
@@ -13,7 +13,7 @@ layout: default
     </a>
     {% endif %}
   </div>
-  <p><small>{{ page.date | date: "%Y-%m-%d" }}</small></p>
+  <p class="post-meta"><time class="post-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time></p>
   {{ content }}
    {% if page.tags %}
   <p class="post-tags">
@@ -23,8 +23,8 @@ layout: default
     {% endfor %}
   </p>
   {% endif %}
-  <nav class="post-nav">
+  <nav class="post-nav" aria-label="Other posts">
     {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% endif %}
-    {% if page.next %}<a style="float:right" href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}
+    {% if page.next %}<a class="post-next" href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}
   </nav>
 </article>

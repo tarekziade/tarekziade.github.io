@@ -4,6 +4,8 @@ title: Books
 permalink: /author/
 ---
 
+# Books
+
 My books cover Python best practices and modern software development. On this
 site, you’ll find posts, experiments, and documentation that build on the topics
 I explore in print.
