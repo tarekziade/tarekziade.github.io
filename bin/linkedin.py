@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Links posts to the LinkedIn posts that promote them (_data/linkedin.json), for the badge at the top right of a post.
 
-    bin/linkedin.py add POST URL [LIKES]   POST is a part of the file name in _posts
-    bin/linkedin.py likes POST LIKES       update the count
+    bin/linkedin.py add POST URL           POST is a part of the file name in _posts
     bin/linkedin.py import Shares.csv      find past ones in LinkedIn's data export
                                            (Settings > Data privacy > Get a copy of your data)
 
-LinkedIn offers no API for the likes of a personal post and forbids scraping, so the count is typed in.
+There is no like count: LinkedIn has no open API for it and forbids scraping, and a typed number goes stale.
 """
 import csv, datetime as dt, http.client, json, re, sys
 from pathlib import Path
@@ -22,12 +21,6 @@ def find(part):
     if len(hits) != 1:
         sys.exit(f"{part!r} matches {len(hits)} posts: {', '.join(hits) or 'none'}")
     return hits[0]
-
-
-def number(n):
-    if not re.fullmatch(r"\d+", n):
-        sys.exit(f"not a number of likes: {n}")
-    return int(n)
 
 
 def link(u):
@@ -47,16 +40,9 @@ def norm(t):
 
 def main(a):
     data = json.loads(DATA.read_text()) if DATA.exists() else {}
-    if len(a) in (3, 4) and a[0] == "add":
+    if len(a) == 3 and a[0] == "add":
         s = find(a[1]); data[s] = {"url": link(a[2])}
-        if len(a) == 4:
-            data[s]["likes"] = number(a[3])
-        print(s, data[s])
-    elif len(a) == 3 and a[0] == "likes":
-        s = find(a[1])
-        if s not in data:
-            sys.exit(f"no LinkedIn post for {s} yet: use add")
-        data[s]["likes"] = number(a[2]); print(s, data[s])
+        print(s, data[s]["url"])
     elif len(a) == 2 and a[0] == "import":
         with open(a[1], encoding="utf-8-sig", newline="") as f:
             rows = sorted((r for r in csv.DictReader(f) if r.get("ShareLink")), key=lambda r: r["Date"])
