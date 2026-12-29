@@ -375,14 +375,37 @@ article img {
     width: 190px;
   }
 
-  .toc-margin nav {
+  .margin-box {
     position: sticky;
     top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
     max-height: calc(100vh - 3rem);
-    overflow-y: auto;
     font-size: 0.82rem;
     line-height: 1.4;
     color: var(--muted);
+  }
+
+  /* A long list scrolls, the tags stay in view under it */
+  .toc-margin nav {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .margin-tags {
+    flex: none;
+  }
+
+  .margin-tags .tag {
+    display: inline-block;
+    margin: 0.35rem 0.6rem 0 0;
+    color: var(--accent);
+  }
+
+  /* Already in the margin */
+  .post-tags {
+    display: none;
   }
 
   .toc-margin p {

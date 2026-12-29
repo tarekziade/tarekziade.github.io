@@ -11,7 +11,14 @@ layout: default
   {% capture toc %}{% include toc.html html=content %}{% endcapture %}
   {% comment %} The same list twice, CSS shows one: folded above the text, or in the margin of a wide screen {% endcomment %}
   <details class="toc-fold"><summary>On this page</summary>{{ toc }}</details>
-  <div class="toc-margin"><nav aria-label="On this page"><p>On this page</p>{{ toc }}</nav></div>
+  {% endif %}
+  {% if words > 1000 or page.tags.size > 0 %}
+  <div class="toc-margin"><div class="margin-box">
+    {% if words > 1000 %}<nav aria-label="On this page"><p>On this page</p>{{ toc }}</nav>{% endif %}
+    {% if page.tags.size > 0 %}<div class="margin-tags"><p>Tags</p>
+      {% for tag in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>
+      {% endfor %}</div>{% endif %}
+  </div></div>
   {% endif %}
   {{ content }}
   {% if words > 1000 %}{% include toc-spy.html %}{% endif %}
