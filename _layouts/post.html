@@ -5,7 +5,7 @@ layout: default
   {% assign stem = page.path | split: '/' | last | remove: '.md' %}
   {% assign promo = site.data.linkedin[stem] %}
   <h1>{{ page.title }}</h1>
-  <p class="post-meta"><time class="post-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% if promo %} <span aria-hidden="true">·</span> <a href="{{ promo.url | escape }}" target="_blank" rel="noopener">Discuss on LinkedIn</a>{% endif %}</p>
+  <p class="post-meta"><time class="post-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if promo %} <span aria-hidden="true">·</span> <a href="{{ promo.url | escape }}" target="_blank" rel="noopener">Discuss on LinkedIn</a>{% endif %}</p>
   {% assign words = content | number_of_words %}
   {% if words > 1000 %}
   {% capture toc %}{% include toc.html html=content %}{% endcapture %}
@@ -14,6 +14,7 @@ layout: default
   <div class="toc-margin"><nav aria-label="On this page"><p>On this page</p>{{ toc }}</nav></div>
   {% endif %}
   {{ content }}
+  {% if words > 1000 %}{% include toc-spy.html %}{% endif %}
    {% if page.tags %}
   <p class="post-tags">
     <strong>Tags:</strong>

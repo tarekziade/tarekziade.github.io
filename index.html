@@ -16,7 +16,7 @@ wide: true
   <div>
     <h2 class="card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
     <p class="featured-summary">{% include post-summary.html post=post %}</p>
-    <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
   </div>
 </div>
 {% endfor %}
@@ -29,7 +29,7 @@ wide: true
       {% if site.data.thumbs[stem] %}<img class="thumb" src="{{ '/assets/thumbs/' | append: stem | append: '-s.webp' | relative_url }}" width="320" height="180" alt="" loading="lazy">{% else %}<span class="thumb"></span>{% endif %}
       <div>
         <h2 class="card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-        <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
       </div>
     </li>
     {% endfor %}

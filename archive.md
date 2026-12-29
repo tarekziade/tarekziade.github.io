@@ -11,6 +11,6 @@ section: blog
 {% for year in years %}
 <h2 id="y{{ year.name }}">{{ year.name }}</h2>
 <ul class="archive by-year">
-{% for post in year.items %}<li><time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+{% for post in year.items %}<li><time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
 {% endfor %}</ul>
 {% endfor %}

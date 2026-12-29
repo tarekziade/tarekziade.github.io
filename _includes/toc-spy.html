@@ -1,0 +1,38 @@
+<script>
+// Highlights the section being read in the table of contents of the margin
+(function () {
+  var nav = document.querySelector('.toc-margin nav');
+  if (!nav) return;
+  var items = Array.from(nav.querySelectorAll('.toc-link'), function (link) {
+    return { link: link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1))) };
+  }).filter(function (item) { return item.heading; });
+  var current = null, queued = false;
+
+  function update() {
+    queued = false;
+    if (!nav.offsetParent) return; // hidden on narrow screens
+    var line = innerHeight * 0.25, next = null;
+    items.forEach(function (item) {
+      if (item.heading.getBoundingClientRect().top <= line) next = item.link;
+    });
+    // The last sections can be too short to reach the line
+    if (items.length && scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) next = items[items.length - 1].link;
+    if (next === current) return;
+    if (current) current.removeAttribute('aria-current');
+    current = next;
+    if (!current) return;
+    current.setAttribute('aria-current', 'true');
+    // Keep it in view when the list itself scrolls
+    var a = current.getBoundingClientRect(), b = nav.getBoundingClientRect();
+    if (a.top < b.top) nav.scrollTop -= b.top - a.top + 20;
+    else if (a.bottom > b.bottom) nav.scrollTop += a.bottom - b.bottom + 20;
+  }
+  function queue() {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('load', queue);
+  update();
+})();
+</script>
