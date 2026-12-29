@@ -27,4 +27,4 @@ defaults:
     values:
       layout: "post"
 
-exclude: [.blog]                     # working files of the blog command
+exclude: [.blog, bin]                # working files of the blog command, scripts

@@ -58,6 +58,13 @@ a:hover {
   color: #222;
 }
 
+.site-logo {
+  width: 48px;
+  height: 48px;
+  margin-right: 0.65rem;
+  vertical-align: middle;
+}
+
 .site-nav {
   margin-top: 0.5rem;
 }
@@ -288,11 +295,64 @@ article small {
 }
 
 .recent-posts li {
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.post-card {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.post-thumb {
+  flex: 0 0 176px;
+  width: 176px;
+  height: 99px;
+  object-fit: cover;
+  background: #f3f5f4;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+}
+
+.post-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.post-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (max-width: 480px) {
+  .post-thumb {
+    flex-basis: 112px;
+    width: 112px;
+    height: 63px;
+  }
+  .post-card-title {
+    font-size: 1rem;
+  }
+}
+
+/* LinkedIn link at the top right of a post */
+.post-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.linkedin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+  color: #555;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .post-date {

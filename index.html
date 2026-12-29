@@ -12,9 +12,15 @@ title: Home
 <ul class="recent-posts">
   {% assign recent = site.posts | slice: 0, 8 %}
   {% for post in recent %}
+    {% assign stem = post.path | split: '/' | last | remove: '.md' %}
     <li>
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <span class="post-date">{{ post.date | date: "%B %d, %Y" }}</span>
+      <a class="post-card" href="{{ post.url | relative_url }}">
+        {% if site.data.thumbs[stem] %}<img class="post-thumb" src="{{ '/assets/thumbs/' | append: stem | append: '.webp' | relative_url }}" width="640" height="360" alt=""{% if forloop.index > 4 %} loading="lazy"{% endif %}>{% else %}<span class="post-thumb"></span>{% endif %}
+        <span class="post-card-text">
+          <span class="post-card-title">{{ post.title }}</span>
+          <span class="post-date">{{ post.date | date: "%B %d, %Y" }}</span>
+        </span>
+      </a>
     </li>
   {% endfor %}
 </ul>

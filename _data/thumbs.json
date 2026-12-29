@@ -1,0 +1,56 @@
+{
+ "2025-09-01-first-machine-learning": {
+  "from": "drawing"
+ },
+ "2025-09-01-vision-for-ai": {
+  "from": "drawing"
+ },
+ "2025-10-11-danger-of-ai-coding": {
+  "from": "drawing"
+ },
+ "2025-11-21-why-webnn-is-the-future-of-ai-in-browsers": {
+  "from": "drawing"
+ },
+ "2025-12-05-two-years-of-ai-at-mozilla": {
+  "from": "drawing"
+ },
+ "2025-12-15-better-alt-text-part-1": {
+  "from": "drawing"
+ },
+ "2025-12-16-better-alt-text-part-2": {
+  "from": "drawing"
+ },
+ "2025-12-17-building-rustnn-webnn-implementation-rust": {
+  "from": "drawing"
+ },
+ "2025-12-18-open-source-ai": {
+  "from": "drawing"
+ },
+ "2025-12-20-all-the-code-are-belong-to-claude": {
+  "from": "drawing"
+ },
+ "2026-01-14-the-economics-of-ai-coding": {
+  "from": "drawing"
+ },
+ "2026-01-31-catching-quadratic-complexity": {
+  "from": "drawing"
+ },
+ "2026-02-18-running-smollm-135m-in-rustnn": {
+  "from": "drawing"
+ },
+ "2026-12-02-hf-year-one": {
+  "from": "drawing"
+ },
+ "2026-12-13-dont-replace-python-with-rust": {
+  "from": "/assets/img/rust-in-time.svg",
+  "sha": "eadfd6b5dab4"
+ },
+ "2026-12-23-humans-kept-the-conversation": {
+  "from": "/assets/img/common-ground/discussion.png",
+  "sha": "72c300878a4a"
+ },
+ "2026-12-28-local-ai-coding-completion-writing": {
+  "from": "/assets/img/local-ai/local-ai-architecture.svg",
+  "sha": "b83892e34ab5"
+ }
+}

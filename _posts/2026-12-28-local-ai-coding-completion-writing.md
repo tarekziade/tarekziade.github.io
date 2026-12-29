@@ -6,6 +6,8 @@ author: "Tarek Ziade"
 tags: [Local AI, AI, Transformers, Neovim]
 ---
 
+![Local AI on a MacBook M5: Neovim and the blog command share one Qwen4 model in llama-server, used for completion, planning and, with the writing adapter on, for writing](/assets/img/local-ai/local-ai-architecture.svg)
+
 I want to be able by the end of 2027 to work fully with AI locally, without depending on a third party and paying for a subscription. The idea is:
 
 > Local AI is about taking ownership of the tools that mediate my intellectual work.

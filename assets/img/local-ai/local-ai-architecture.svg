@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">Local AI architecture — one model, three roles</title>
+  <desc id="description">On a MacBook M5 with 32 GB of memory, Neovim sends fill-in-the-middle completion requests and pi's blog command sends planning and section-writing requests to llama-server. A single compressed Qwen4-35B model is loaded in memory. Completion and planning use the base model with adapter scale zero; writing uses a 44 MB author-style LoRA at scale one, with thinking disabled. The animated dots illustrate requests taking turns. Coding adapters and SSD expert offloading are future work.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7Z" fill="#2563a6"/></marker>
+    <marker id="arrow-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7Z" fill="#087f76"/></marker>
+    <marker id="arrow-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7Z" fill="#b46b19"/></marker>
+    <marker id="arrow-dark" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="#53616f"/></marker>
+    <style>
+      text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #192b3a; }
+      .headline { font-size: 34px; font-weight: 720; letter-spacing: -1.15px; }
+      .subtitle { font-size: 16px; fill: #576675; }
+      .eyebrow { font-size: 12px; font-weight: 730; letter-spacing: 1.2px; fill: #5c6e7c; }
+      .card-title { font-size: 20px; font-weight: 680; letter-spacing: -.45px; }
+      .body { font-size: 14px; fill: #4a5d6e; }
+      .small { font-size: 12.5px; fill: #526574; }
+      .tag { font-size: 12px; font-weight: 680; }
+      .route { fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+      .blue { fill:#2563a6; } .teal { fill:#087f76; } .amber { fill:#ac621b; }
+      .mono {font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}
+      .moving { pointer-events:none; }
+      @media (prefers-reduced-motion: reduce) { .moving { display:none; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="700" rx="20" fill="#fafaf8"/>
+  <text x="34" y="49" class="headline">Local AI: one model, three roles</text>
+  <text x="35" y="78" class="subtitle">Code completion and blog writing from a single local inference stack</text>
+  <g transform="translate(1019 30)">
+    <rect width="147" height="31" rx="15.5" fill="#e1eee8"/>
+    <circle cx="16" cy="15.5" r="4.3" fill="#19734f"/>
+    <text x="29" y="20" class="tag" fill="#235c49" style="fill:#235c49">LOCAL INFERENCE</text>
+  </g>
+
+  <!-- Machine boundary -->
+  <rect x="28" y="106" width="1144" height="490" rx="19" fill="#f3f5f4" stroke="#cad4d5" stroke-width="1.5"/>
+  <g transform="translate(50 122)" stroke="#506776" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="1" width="22" height="15" rx="2"/>
+    <path d="M0 19h26M10 19h6"/>
+  </g>
+  <text x="86" y="138" font-size="15" font-weight="680">MacBook M5</text>
+  <text x="1147" y="138" text-anchor="end" class="small">32 GB memory · offline</text>
+  <path d="M50 151H1150" stroke="#d7dfdf"/>
+  <text x="50" y="174" class="eyebrow">CLIENTS</text>
+  <text x="355" y="174" class="eyebrow">REQUEST MODES</text>
+  <text x="790" y="174" class="eyebrow">SHARED RUNTIME</text>
+
+  <!-- Wires behind the cards. The three mode-specific routes converge on the base model. -->
+  <g class="route">
+    <path d="M310 237H355" stroke="#2563a6" marker-end="url(#arrow-blue)"/>
+    <path d="M310 357H355" stroke="#087f76" marker-end="url(#arrow-teal)"/>
+    <path d="M310 486H355" stroke="#b46b19" marker-end="url(#arrow-amber)"/>
+
+    <path d="M655 237H701Q720 237 720 256V338Q720 357 739 357" stroke="#2563a6"/>
+    <path d="M655 357H739" stroke="#087f76"/>
+    <path d="M655 486H701Q720 486 720 467V376Q720 357 739 357" stroke="#b46b19"/>
+    <path d="M739 357H759Q774 357 774 342V316H790" stroke="#53616f"/>
+    <circle cx="739" cy="357" r="5" fill="#f3f5f4" stroke="#53616f" stroke-width="2"/>
+  </g>
+
+  <!-- Neovim client -->
+  <g>
+    <rect x="50" y="188" width="260" height="101" rx="12" fill="#ffffff" stroke="#d1dcdf"/>
+    <g transform="translate(66 205)" stroke="#2563a6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="30" height="27" rx="4" fill="#e9f1fb" stroke="none"/>
+      <path d="M10 9l-5 5 5 5m10-10 5 5-5 5m-6 2 3-14"/>
+    </g>
+    <text x="106" y="225" class="card-title">Neovim</text>
+    <text x="66" y="251" class="body">llm.nvim + llm-ls</text>
+    <text x="66" y="272" class="small">Returns inline ghost text</text>
+  </g>
+
+  <!-- pi client -->
+  <g>
+    <rect x="50" y="308" width="260" height="238" rx="12" fill="#ffffff" stroke="#d1dcdf"/>
+    <g transform="translate(66 325)" stroke="#24766f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="30" height="27" rx="4" fill="#e4f2ee" stroke="none"/>
+      <path d="M7 8l6 5-6 5m10 0h7"/>
+    </g>
+    <text x="106" y="345" class="card-title"><tspan class="mono">pi</tspan> / blog command</text>
+    <text x="66" y="378" class="body">Interview &amp; agree on a plan</text>
+    <path d="M66 391H294" stroke="#e4e9e9"/>
+    <g transform="translate(69 404)">
+      <path d="M0 0v48" stroke="#cbd7d7" stroke-width="1.5"/>
+      <circle cy="3" r="3.5" fill="#087f76"/>
+      <circle cy="26" r="3.5" fill="#b46b19"/>
+      <circle cy="49" r="3.5" fill="#71818a"/>
+      <text x="12" y="7" class="small">Ordered section notes</text>
+      <text x="12" y="30" class="small">Draft each section</text>
+      <text x="12" y="53" class="small">Review the complete post</text>
+    </g>
+    <rect x="66" y="484" width="101" height="28" rx="5" fill="#f1f4f4"/>
+    <text x="116.5" y="502" text-anchor="middle" class="tag mono" style="fill:#516473">/preview</text>
+    <rect x="175" y="484" width="90" height="28" rx="5" fill="#f1f4f4"/>
+    <text x="220" y="502" text-anchor="middle" class="tag mono" style="fill:#516473">/commit</text>
+  </g>
+
+  <!-- Request 1: completion -->
+  <g>
+    <rect x="355" y="188" width="300" height="101" rx="12" fill="#fff" stroke="#c0d3e6"/>
+    <rect x="355" y="188" width="5" height="101" rx="2.5" fill="#2563a6"/>
+    <text x="373" y="211" class="tag blue">FILL IN THE MIDDLE</text>
+    <text x="373" y="236" class="card-title">Code completion</text>
+    <text x="373" y="257" class="body">Adapted FIM prompt + grammar</text>
+    <text x="373" y="277" class="small"><tspan class="blue" font-weight="700">LoRA scale 0</tspan><tspan> · single-line completion</tspan></text>
+  </g>
+
+  <!-- Request 2: planner -->
+  <g>
+    <rect x="355" y="308" width="300" height="101" rx="12" fill="#fff" stroke="#bad9d4"/>
+    <rect x="355" y="308" width="5" height="101" rx="2.5" fill="#087f76"/>
+    <text x="373" y="331" class="tag teal">PLANNER</text>
+    <text x="373" y="356" class="card-title">Plan &amp; review</text>
+    <text x="373" y="377" class="body">Whole-post context · some thinking</text>
+    <text x="373" y="397" class="small"><tspan class="teal" font-weight="700">LoRA scale 0</tspan><tspan> · base model</tspan></text>
+  </g>
+
+  <!-- Request 3: writer -->
+  <g>
+    <rect x="355" y="428" width="300" height="118" rx="12" fill="#fff" stroke="#e5d2b9"/>
+    <rect x="355" y="428" width="5" height="118" rx="2.5" fill="#b46b19"/>
+    <text x="373" y="452" class="tag amber">WRITER</text>
+    <text x="373" y="477" class="card-title">Write in my voice</text>
+    <text x="373" y="498" class="body">One section’s notes · thinking off</text>
+    <rect x="372" y="511" width="119" height="24" rx="12" fill="#fbefdd"/>
+    <text x="431.5" y="527" text-anchor="middle" class="tag amber">LoRA scale 1</text>
+    <text x="503" y="527" class="small">style adapter</text>
+  </g>
+
+  <!-- Runtime and base model -->
+  <g>
+    <rect x="790" y="188" width="358" height="358" rx="13" fill="#e9eeee" stroke="#c1cfd1"/>
+    <text x="813" y="219" class="card-title">llama.cpp</text>
+    <text x="813" y="239" class="small mono">llama-server</text>
+    <rect x="813" y="256" width="312" height="118" rx="11" fill="#24394b"/>
+    <text x="832" y="278" font-size="11.5" font-weight="700" letter-spacing="1.1" style="fill:#b5c8d6">RESIDENT BASE MODEL</text>
+    <text x="832" y="311" font-size="26" font-weight="720" letter-spacing="-.6" style="fill:#fff">Qwen4-35B</text>
+    <text x="832" y="334" font-size="14" style="fill:#d7e3eb">17.2 GB · compressed</text>
+    <text x="832" y="355" font-size="12.5" style="fill:#d7e3eb">Loaded once, shared across requests</text>
+
+    <path d="M969 374V401" stroke="#b46b19" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="813" y="401" width="312" height="89" rx="10" fill="#fffaf0" stroke="#e3cda9"/>
+    <g transform="translate(830 416)" fill="none" stroke="#a86422" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="25" height="25" rx="5" fill="#f8ead2" stroke="none"/>
+      <path d="M7 8h11M7 13h11M7 18h11M10 5v6M15 10v6M11 15v6"/>
+    </g>
+    <text x="864" y="435" font-size="17" font-weight="670" class="amber">Writing LoRA · 44 MB</text>
+    <text x="831" y="458" class="body">Unmerged; selected per request</text>
+    <text x="831" y="478" class="small">Scale 1 = on · scale 0 = off</text>
+    <text x="813" y="519" class="small">Writing throughput: ~33 tokens/s</text>
+  </g>
+
+  <!-- Static line atop runtime boundary; the arrow points at the model card. -->
+  <path d="M790 316H813" class="route" stroke="#53616f" marker-end="url(#arrow-dark)"/>
+  <path d="M50 558H1150" stroke="#d7dfdf"/>
+  <g transform="translate(50 572)">
+    <circle cx="6" cy="4" r="4" fill="#71818a"/>
+    <text x="18" y="9" class="small">Requests share the same model: completions wait while a passage is being written.</text>
+    <text x="1098" y="9" text-anchor="end" class="small">Animated dots illustrate request flow</text>
+  </g>
+
+  <!-- The model outline responds to each illustrative request; only writing activates the adapter. -->
+  <g class="moving" aria-hidden="true" fill="none" stroke-width="2.5">
+    <rect x="813" y="256" width="312" height="118" rx="11" stroke="#82b5ef" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.22;.25;.29;.32;1" dur="12s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="813" y="256" width="312" height="118" rx="11" stroke="#65d2be" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.54;.57;.61;.64;1" dur="12s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="813" y="256" width="312" height="118" rx="11" stroke="#f4ba63" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.86;.89;.95;.99;1" dur="12s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="813" y="401" width="312" height="89" rx="10" stroke="#b46b19" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.84;.87;.95;.99;1" dur="12s" repeatCount="indefinite"/>
+    </rect>
+    <path d="M969 374V401" stroke="#b46b19" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.84;.87;.95;.99;1" dur="12s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Motion depicts three illustrative requests in sequence, not simultaneous inference. -->
+  <g class="moving" aria-hidden="true">
+    <g opacity="0">
+      <circle r="8" fill="#2563a6" opacity=".18"/><circle r="4.5" fill="#2563a6" stroke="white" stroke-width="1.3"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.015;.235;.25;1" dur="12s" repeatCount="indefinite"/>
+      <animateMotion path="M655 237H701Q720 237 720 256V338Q720 357 739 357H759Q774 357 774 342V316H813" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;.015;.25;1" dur="12s" repeatCount="indefinite"/>
+    </g>
+    <g opacity="0">
+      <circle r="8" fill="#087f76" opacity=".18"/><circle r="4.5" fill="#087f76" stroke="white" stroke-width="1.3"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.32;.335;.555;.57;1" dur="12s" repeatCount="indefinite"/>
+      <animateMotion path="M655 357H739H759Q774 357 774 342V316H813" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;.335;.57;1" dur="12s" repeatCount="indefinite"/>
+    </g>
+    <g opacity="0">
+      <circle r="8" fill="#b46b19" opacity=".21"/><circle r="4.5" fill="#b46b19" stroke="white" stroke-width="1.3"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.64;.655;.875;.89;1" dur="12s" repeatCount="indefinite"/>
+      <animateMotion path="M655 486H701Q720 486 720 467V376Q720 357 739 357H759Q774 357 774 342V316H813" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;.655;.89;1" dur="12s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Planned work, intentionally outside the current architecture. -->
+  <rect x="28" y="614" width="1144" height="57" rx="12" fill="#fafaf8" stroke="#acb8bd" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <text x="49" y="637" class="eyebrow">ROADMAP</text>
+  <text x="49" y="656" class="small">Not yet in this stack</text>
+  <path d="M198 626V659" stroke="#d7dfdf"/>
+  <text x="219" y="637" font-size="15" font-weight="650">Python coding</text>
+  <text x="219" y="657" class="small">Task-specific adapter</text>
+  <path d="M478 626V659" stroke="#d7dfdf"/>
+  <text x="499" y="637" font-size="15" font-weight="650">Transformers + PEFT</text>
+  <text x="499" y="657" class="small">Per-request adapter serving</text>
+  <path d="M807 626V659" stroke="#d7dfdf"/>
+  <text x="828" y="637" font-size="15" font-weight="650">SSD expert offloading</text>
+  <text x="828" y="657" class="small">Run larger MoE models</text>
+</svg>

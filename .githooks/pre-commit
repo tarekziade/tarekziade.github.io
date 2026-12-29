@@ -1,0 +1,10 @@
+#!/bin/sh
+# Keeps the front page thumbnails up to date. Turn on in a new clone: git config core.hooksPath .githooks
+git diff --cached --quiet -- _posts assets/img && exit 0
+bin/thumbs.py || echo "pre-commit: some thumbnails are missing, run bin/thumbs.py later" >&2
+set -- assets/thumbs _data/thumbs.json
+[ -z "$(git diff --name-only -- "$@"; git ls-files -o -- "$@")" ] && exit 0
+case "$GIT_INDEX_FILE" in
+  *next-index*) echo "pre-commit: thumbnails were updated. Run: git add $* and commit again without file names" >&2; exit 1 ;;
+esac
+git add -- "$@"
