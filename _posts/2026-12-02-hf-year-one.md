@@ -10,6 +10,8 @@ I joined Hugging Face last January after two years of building AI in Firefox
 at Mozilla. Moving from a browser vendor to the company that fights for OSS for AI
 was quite exciting. This is a recap post of (almost) year one at Hugging Face. 
 
+<div><img src="/assets/img/hf-year-one.svg" width="1280" height="720" alt="Tarek, shaking with googly eyes, and the Hugging Face emoji behind a birthday cake with a number 1 candle"></div>
+
 
 ## AI coding as a tool-building accelerator
 

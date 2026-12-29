@@ -39,7 +39,8 @@
   "from": "drawing"
  },
  "2026-12-02-hf-year-one": {
-  "from": "drawing"
+  "from": "/assets/img/hf-year-one.svg",
+  "sha": "93da6932eccd"
  },
  "2026-12-13-dont-replace-python-with-rust": {
   "from": "/assets/img/rust-in-time.svg",
