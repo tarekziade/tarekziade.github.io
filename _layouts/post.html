@@ -7,7 +7,8 @@ layout: default
   <div class="post-head">
     <h1>{{ page.title }}</h1>
     {% if promo %}
-    <a class="linkedin-badge" href="{{ promo.url | escape }}" target="_blank" rel="noopener" title="Discuss this post on LinkedIn" aria-label="This post on LinkedIn">
+    <a class="linkedin-badge" href="{{ promo.url | escape }}" target="_blank" rel="noopener" title="Discuss this post on LinkedIn" aria-label="Comments in LinkedIn">
+      <span>comments in</span>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M5 9.5h3V19H5zM6.500 4.900a1.750 1.750 0 1 1 0 3.500 1.750 1.750 0 0 1 0-3.500zM10 9.500h2.900v1.300c.5-.9 1.600-1.550 3-1.550 2.500 0 3.600 1.550 3.600 4.250V19h-3v-5c0-1.400-.5-2.150-1.600-2.150-1.200 0-1.900.85-1.900 2.250V19h-3z"/></svg>
     </a>
     {% endif %}

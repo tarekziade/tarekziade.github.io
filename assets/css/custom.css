@@ -351,8 +351,8 @@ article small {
   gap: 0.4rem;
   margin-top: 1.75rem;
   color: #555;
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .post-date {
