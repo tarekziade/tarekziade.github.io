@@ -1,7 +1,7 @@
 # _config.yml
 title: "Tarek Ziadé"
 description: "Notes on Building Software"
-url: "https://tarekziade.github.io"
+url: "https://blog.ziade.org"
 baseurl: ""                       
 theme: minima                       # or use remote_theme below
 
