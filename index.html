@@ -5,7 +5,7 @@ wide: true
 ---
 
 <div class="home-intro">
-  <p class="home-lead">This is my personal site where I share notes, experiments, and posts.</p>
+  <p class="home-lead">Notes and experiments in software engineering, open source, and AI.</p>
   <p class="home-aside">I also blog on <a href="https://huggingface.co/tarekziade/activity/articles"><img src="{{ '/assets/img/hugging-face.svg' | relative_url }}" width="20" height="20" alt="">Hugging Face</a> about Transformers-specific topics.</p>
 </div>
 
@@ -35,9 +35,19 @@ wide: true
     {% endfor %}
   </ul>
 
-  <nav class="home-topics" aria-labelledby="topics">
-    <h2 id="topics">Topics</h2>
-    {% include topics.html %}
-    <p><a href="{{ '/archive/' | relative_url }}">All {{ site.posts.size }} posts by year</a></p>
-  </nav>
+  <div class="home-side">
+    <nav aria-labelledby="archive">
+      <h2 id="archive">Archive</h2>
+      <ul class="counts">
+        <li><a class="all-posts" href="{{ '/archive/' | relative_url }}">All posts by year</a> <span>{{ site.posts.size }}</span></li>
+        {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+        {% for year in years %}<li><a href="{{ '/archive/' | relative_url }}#y{{ year.name }}">{{ year.name }}</a> <span>{{ year.size }}</span></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <nav aria-labelledby="topics">
+      <h2 id="topics">Topics</h2>
+      {% include topics.html %}
+    </nav>
+  </div>
 </div>

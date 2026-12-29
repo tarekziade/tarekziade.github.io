@@ -9,7 +9,7 @@
   {%- if count >= 3 -%}{%- assign key = 1000 | minus: count -%}{%- assign rows = rows | append: key | append: '|' | append: slug | append: '|' | append: tag[0] | append: '|' | append: count | append: '^' -%}{%- endif -%}
 {%- endfor -%}
 {%- assign rows = rows | split: '^' | sort -%}
-<ul class="topics">
+<ul class="counts">
   {% for row in rows %}{% assign t = row | split: '|' %}<li><a href="{{ '/tags/' | relative_url }}#{{ t[1] }}">{{ t[2] }}</a> <span>{{ t[3] }}</span></li>
   {% endfor %}
 </ul>

@@ -40,6 +40,7 @@ body {
 .reading {
   max-width: 760px;
   margin: 0 auto;
+  overflow-wrap: break-word; /* long URLs and code on a phone */
 }
 
 /* Titles and menus are in the text color, links in running text in the accent. Dots on hover everywhere. */
@@ -106,6 +107,7 @@ a:hover,
   font-size: 1.6rem;
   font-weight: 650;
   line-height: 1.2;
+  letter-spacing: -0.015em; /* the same as h1, which the name is on the front page only */
 }
 
 .site-title a {
@@ -232,7 +234,7 @@ h3 {
     animation: heading-vibrate 60s linear 60s infinite;
   }
 
-  .card-title, .home-topics h2 { /* a whole list that shakes would be too much */
+  .card-title, .home-side h2 { /* a whole list that shakes would be too much */
     animation: none;
   }
 
@@ -284,30 +286,112 @@ article img {
   height: auto;
 }
 
-.post-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1.5rem;
-}
-
-.post-head h1 {
-  margin: 0;
-}
-
 .post-meta {
   margin: 0.5rem 0 1.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
-/* LinkedIn link at the top right of a post */
-.linkedin-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.5rem;
+/* Table of contents of longer posts */
+.toc-fold {
+  margin: 0 0 1.75rem;
+  padding: 0.55rem 0;
+  border: solid var(--border);
+  border-width: 1px 0;
+  font-size: 0.95rem;
+}
+
+.toc-fold summary {
+  cursor: pointer;
   color: var(--muted);
-  font-size: 0.85rem;
-  white-space: nowrap;
+}
+
+.toc-fold ul,
+.toc-margin ul {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc-fold li {
+  padding: 0.25rem 0;
+}
+
+.toc-margin {
+  display: none;
+}
+
+.toc-link:hover,
+.toc-link:focus-visible {
+  color: var(--accent);
+}
+
+@media (min-width: 1260px) {
+  article.reading {
+    position: relative;
+  }
+
+  .toc-fold {
+    display: none;
+  }
+
+  /* As tall as the post, so that the list inside stays in view */
+  .toc-margin {
+    display: block;
+    position: absolute;
+    top: 6.5rem;
+    bottom: 0;
+    left: calc(100% + 2.25rem);
+    width: 190px;
+  }
+
+  .toc-margin nav {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .toc-margin p {
+    margin: 0;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .toc-margin li {
+    padding: 0.22rem 0;
+  }
+}
+
+/* Wide things scroll inside the page instead of widening it, and diagrams stay readable on a phone */
+article table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+article th,
+article td {
+  padding: 0.25rem 1.1rem 0.25rem 0;
+  text-align: left;
+}
+
+@media (max-width: 680px) {
+  article p:has(> img[src$=".svg"]),
+  article .mermaid {
+    overflow-x: auto;
+  }
+
+  article p > img[src$=".svg"] {
+    min-width: 640px;
+  }
+
+  article .mermaid svg {
+    min-width: 560px;
+  }
 }
 
 .post-tags {
@@ -427,7 +511,7 @@ article img {
 
 .home-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
+  grid-template-columns: minmax(0, 1fr) 190px;
   gap: 3rem;
   margin-top: 1.5rem;
 }
@@ -471,39 +555,49 @@ article img {
   color: var(--text);
 }
 
-.home-topics {
+.home-side {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
   padding-top: 0.55rem;
   font-size: 0.95rem;
 }
 
-.home-topics h2 {
-  margin: 0 0 0.5rem;
+.home-side h2 {
+  margin: 0 0 0.4rem;
   font-family: var(--serif);
   font-size: 1.15rem;
   font-weight: 600;
 }
 
-.topics {
+.counts {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.topics li {
+.counts li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
   padding: 0.15rem 0;
 }
 
-.topics span {
+.counts span {
   color: var(--muted);
   font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
 }
 
-.home-topics p {
-  margin: 1rem 0 0;
-}
-
-.home-topics p a {
+.counts a:hover,
+.counts a:focus-visible,
+.counts .all-posts {
   color: var(--accent);
+}
+
+.counts .all-posts {
+  font-weight: 600;
 }
 
 /* Archive and tags */
@@ -543,15 +637,16 @@ article img {
     gap: 1.5rem;
   }
 
-  .home-topics {
+  .home-side {
+    gap: 1.25rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--border);
   }
 
-  .topics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
+  .counts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+    column-gap: 2rem;
   }
 }
 
@@ -579,11 +674,6 @@ article img {
 
   .recent-posts .card-title {
     font-size: 1rem;
-  }
-
-  .post-head {
-    flex-direction: column;
-    gap: 0.25rem;
   }
 }
 

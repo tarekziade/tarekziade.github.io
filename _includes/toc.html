@@ -1,0 +1,13 @@
+{%- comment -%} Links to the top-level headings of a post. Older posts use h1 for them, newer ones h2. {%- endcomment -%}
+{%- assign level = 'h2' -%}{%- if include.html contains '<h1' -%}{%- assign level = 'h1' -%}{%- endif -%}
+{%- assign open = '<' | append: level -%}{%- assign close = '</' | append: level | append: '>' -%}
+{%- assign parts = include.html | split: open -%}
+<ul>
+{%- for part in parts offset: 1 -%}
+  {%- assign id = part | split: 'id="' | slice: 1 | first | split: '"' | first -%}
+  {%- assign text = part | split: close | first | prepend: open | strip_html | strip -%}
+  {%- if id and text != '' %}
+  <li><a class="toc-link" href="#{{ id }}">{{ text }}</a></li>
+  {%- endif -%}
+{%- endfor %}
+</ul>
