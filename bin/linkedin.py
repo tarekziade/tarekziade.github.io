@@ -8,7 +8,7 @@
 
 LinkedIn offers no API for the likes of a personal post and forbids scraping, so the count is typed in.
 """
-import csv, datetime as dt, json, re, sys
+import csv, datetime as dt, http.client, json, re, sys
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -31,8 +31,12 @@ def number(n):
 
 
 def link(u):
+    if u.startswith("https://lnkd.in/"):  # the share button's short link: keep the real address, without its tracking codes
+        c = http.client.HTTPSConnection("lnkd.in", timeout=10)
+        c.request("HEAD", u[len("https://lnkd.in"):])
+        u = c.getresponse().getheader("Location") or u
     u = unquote(u).split("?")[0]
-    if not re.match(r"https://(([a-z]+\.)?linkedin\.com|lnkd\.in)/", u):
+    if not re.match(r"https://([a-z]+\.)?linkedin\.com/", u):
         sys.exit(f"not a LinkedIn address: {u}")
     return u
 
