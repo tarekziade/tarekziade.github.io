@@ -6,27 +6,21 @@ layout: default
   {% assign promo = site.data.linkedin[stem] %}
   <h1>{{ page.title }}</h1>
   <p class="post-meta"><time class="post-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if promo %} <span aria-hidden="true">·</span> <a href="{{ promo.url | escape }}" target="_blank" rel="noopener">Discuss on LinkedIn</a>{% endif %}</p>
-  {% assign words = content | number_of_words %}
-  {% if words > 1000 %}
-  {% capture toc %}{% include toc.html html=content %}{% endcapture %}
-  {% comment %} The same list twice, CSS shows one: folded above the text, or in the margin of a wide screen {% endcomment %}
-  <details class="toc-fold"><summary>On this page</summary>{{ toc }}</details>
-  {% endif %}
-  {% if words > 1000 or page.tags.size > 0 %}
-  <div class="toc-margin"><div class="margin-box">
-    {% if words > 1000 %}<nav aria-label="On this page"><p>On this page</p>{{ toc }}</nav>{% endif %}
-    {% if page.tags.size > 0 %}<div class="margin-tags"><p>Tags</p>
-      {% for tag in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>
-      {% endfor %}</div>{% endif %}
-  </div></div>
+  {% comment %} A table of contents from three sections. Older posts use h1 for them, like in toc.html {% endcomment %}
+  {% assign heading = '<h2' %}{% if content contains '<h1' %}{% assign heading = '<h1' %}{% endif %}
+  {% assign sections = content | split: heading | size | minus: 1 %}
+  {% if sections >= 3 %}
+  {% include toc-panels.html html=content tags=page.tags %}
+  {% elsif page.tags.size > 0 %}
+  {% include toc-panels.html tags=page.tags %}
   {% endif %}
   {{ content }}
-  {% if words > 1000 %}{% include toc-spy.html %}{% endif %}
+  {% if sections >= 3 %}{% include toc-spy.html %}{% endif %}
    {% if page.tags %}
   <p class="post-tags">
     <strong>Tags:</strong>
     {% for tag in page.tags %}
-      <a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>{% unless forloop.last %}{% endunless %}
+      {% include tag-link.html tag=tag %}
     {% endfor %}
   </p>
   {% endif %}

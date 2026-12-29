@@ -1,4 +1,28 @@
-{%- comment -%} Links to the top-level headings of a post. Older posts use h1 for them, newer ones h2. {%- endcomment -%}
+{%- comment -%}
+Links to the headings of a page.
+A post has one level: older posts use h1 for it, newer ones h2.
+With nested=true there are two: h2, and the h3 under each of them.
+{%- endcomment -%}
+{%- if include.nested -%}
+{%- assign parts = include.html | split: '<h' -%}{%- assign in_group = false -%}{%- assign in_sub = false -%}
+<ul>
+{%- for part in parts offset: 1 -%}
+  {%- assign level = part | slice: 0 -%}
+  {%- if level != '2' and level != '3' -%}{%- continue -%}{%- endif -%}
+  {%- assign close = '</h' | append: level | append: '>' -%}
+  {%- assign id = part | split: 'id="' | slice: 1 | first | split: '"' | first -%}
+  {%- assign text = part | split: close | first | prepend: '<h' | strip_html | strip -%}
+  {%- if level == '2' -%}
+    {%- if in_sub -%}</ul>{%- assign in_sub = false -%}{%- endif -%}{%- if in_group -%}</li>{%- endif -%}{%- assign in_group = true %}
+  <li><a class="toc-link" href="#{{ id }}">{{ text }}</a>
+  {%- else -%}
+    {%- unless in_sub -%}<ul>{%- assign in_sub = true -%}{%- endunless %}
+    <li><a class="toc-link" href="#{{ id }}">{{ text }}</a></li>
+  {%- endif -%}
+{%- endfor -%}
+{%- if in_sub -%}</ul>{%- endif -%}{%- if in_group -%}</li>{%- endif %}
+</ul>
+{%- else -%}
 {%- assign level = 'h2' -%}{%- if include.html contains '<h1' -%}{%- assign level = 'h1' -%}{%- endif -%}
 {%- assign open = '<' | append: level -%}{%- assign close = '</' | append: level | append: '>' -%}
 {%- assign parts = include.html | split: open -%}
@@ -11,3 +35,4 @@
   {%- endif -%}
 {%- endfor %}
 </ul>
+{%- endif -%}

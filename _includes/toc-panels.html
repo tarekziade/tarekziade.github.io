@@ -1,0 +1,14 @@
+{%- comment -%}
+The table of contents (html, nested) and the tags of a page. The same list twice, CSS shows one: folded above the
+text, or in the margin of a wide screen. The page needs toc-spy.html after its content.
+{%- endcomment -%}
+{%- if include.html -%}
+{%- capture toc -%}{% include toc.html html=include.html nested=include.nested %}{%- endcapture -%}
+<details class="toc-fold"><summary>On this page</summary>{{ toc }}</details>
+{%- endif %}
+<div class="toc-margin"><div class="margin-box">
+  {% if include.html %}<nav aria-label="On this page"><p>On this page</p>{{ toc }}</nav>{% endif %}
+  {% if include.tags.size > 0 %}<div class="margin-tags"><p>Tags</p>
+    {% for tag in include.tags %}{% include tag-link.html tag=tag %}
+    {% endfor %}</div>{% endif %}
+</div></div>

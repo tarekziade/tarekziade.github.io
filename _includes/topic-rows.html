@@ -1,0 +1,14 @@
+{%- comment -%} Sets topic_rows, an alphabetical list of "sort key|slug|name|number of posts" (the "!" puts "AI" before "AI Agents"). Tags with the same slug, like "AI" and "ai", are one topic. {%- endcomment -%}
+{%- assign all_tags = site.tags | sort -%}{%- assign seen = '|' -%}{%- assign topic_rows = '' -%}
+{%- for tag in all_tags -%}
+  {%- assign slug = tag[0] | slugify -%}{%- assign mark = '|' | append: slug | append: '|' -%}
+  {%- if seen contains mark -%}{%- continue -%}{%- endif -%}
+  {%- assign seen = seen | append: slug | append: '|' -%}
+  {%- assign posts = tag[1] -%}
+  {%- for other in all_tags -%}{%- assign s = other[0] | slugify -%}{%- if s == slug and other[0] != tag[0] -%}{%- assign posts = posts | concat: other[1] -%}{%- endif -%}{%- endfor -%}
+  {%- assign posts = posts | uniq -%}
+  {%- assign name = site.data.topics[slug] | default: tag[0] -%}
+  {%- assign key = name | downcase | replace: ' ', '-' | append: '!' -%}
+  {%- assign topic_rows = topic_rows | append: key | append: '|' | append: slug | append: '|' | append: name | append: '|' | append: posts.size | append: '^' -%}
+{%- endfor -%}
+{%- assign topic_rows = topic_rows | split: '^' | sort -%}

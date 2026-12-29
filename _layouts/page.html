@@ -1,6 +1,13 @@
 ---
 layout: default
 ---
-{% if page.wide %}{{ content }}{% else %}<div class="reading">
+{% if page.wide %}{{ content }}{% elsif page.toc %}<div class="reading with-toc">
+{% comment %} The table of contents goes under the title {% endcomment %}
+{% assign title = content | split: '</h1>' | first | append: '</h1>' %}
+{{ title }}
+{% include toc-panels.html html=content nested=true %}
+{{ content | remove_first: title }}
+{% include toc-spy.html %}
+</div>{% else %}<div class="reading">
 {{ content }}
 </div>{% endif %}

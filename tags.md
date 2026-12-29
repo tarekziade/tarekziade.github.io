@@ -5,11 +5,17 @@ permalink: /tags/
 section: blog
 ---
 
-# Tags
+# Topics
+{: #tags}
 
-{% assign sorted_tags = site.tags | sort %}{% assign seen = '|' %}
-{% for tag in sorted_tags %}{% assign slug = tag[0] | slugify %}{% assign mark = '|' | append: slug | append: '|' %}{% if seen contains mark %}{% continue %}{% endif %}{% assign seen = seen | append: slug | append: '|' %}{% assign posts = tag[1] %}{% for other in sorted_tags %}{% assign s = other[0] | slugify %}{% if s == slug and other[0] != tag[0] %}{% assign posts = posts | concat: other[1] %}{% endif %}{% endfor %}{% assign posts = posts | uniq | sort: 'date' | reverse %}
-<h2 class="tag-name" id="{{ slug }}">{{ tag[0] }}</h2>
+{% include topic-rows.html %}
+<nav id="all-topics" aria-label="All topics">
+<ul class="counts topic-index">
+{% for row in topic_rows %}{% assign t = row | split: '|' %}<li><a class="topic" href="#{{ t[1] }}">{{ t[2] }}</a> <span>{{ t[3] }}</span></li>
+{% endfor %}</ul>
+</nav>
+{% for row in topic_rows %}{% assign t = row | split: '|' %}{% assign posts = '' | split: '' %}{% for tag in site.tags %}{% assign s = tag[0] | slugify %}{% if s == t[1] %}{% assign posts = posts | concat: tag[1] %}{% endif %}{% endfor %}{% assign posts = posts | uniq | sort: 'date' | reverse %}
+<div class="tag-head"><h2 class="tag-name" id="{{ t[1] }}">{{ t[2] }}</h2> <a href="#all-topics">↑ All topics</a></div>
 <ul class="archive">
 {% for post in posts %}<li><time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
 {% endfor %}</ul>

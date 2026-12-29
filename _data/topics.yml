@@ -1,0 +1,11 @@
+# Display names of tags whose spelling varies between posts. The key is the slug, which is also the anchor on /tags/.
+ai: AI
+claude: Claude
+llm: LLM
+performance: Performance
+productivity: Productivity
+rustnn: RustNN
+software-engineering: Software Engineering
+tooling: Tooling
+transformers: Transformers
+rust: Rust

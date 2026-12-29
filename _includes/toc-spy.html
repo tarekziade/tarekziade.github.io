@@ -11,12 +11,17 @@
   function update() {
     queued = false;
     if (!nav.offsetParent) return; // hidden on narrow screens
-    var line = innerHeight * 0.25, next = null;
+    var line = Math.min(innerHeight * 0.25, 110), next = null;
     items.forEach(function (item) {
       if (item.heading.getBoundingClientRect().top <= line) next = item.link;
     });
-    // The last sections can be too short to reach the line
-    if (items.length && scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) next = items[items.length - 1].link;
+    // At the end of the page the last sections can't reach the line: take the one that was clicked, or the last
+    if (items.length && scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+      var clicked = items.find(function (item) {
+        return item.link.hash === location.hash && item.heading.getBoundingClientRect().top > line;
+      });
+      next = (clicked || items[items.length - 1]).link;
+    }
     if (next === current) return;
     if (current) current.removeAttribute('aria-current');
     current = next;
@@ -32,6 +37,7 @@
   }
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
+  addEventListener('hashchange', queue);
   addEventListener('load', queue);
   update();
 })();

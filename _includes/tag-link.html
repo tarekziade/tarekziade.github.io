@@ -1,0 +1,1 @@
+{%- assign slug = include.tag | slugify -%}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ slug }}">#{{ site.data.topics[slug] | default: include.tag }}</a>
