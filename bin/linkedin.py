@@ -32,7 +32,7 @@ def number(n):
 
 def link(u):
     u = unquote(u).split("?")[0]
-    if not re.match(r"https://([a-z]+\.)?linkedin\.com/", u):
+    if not re.match(r"https://(([a-z]+\.)?linkedin\.com|lnkd\.in)/", u):
         sys.exit(f"not a LinkedIn address: {u}")
     return u
 
